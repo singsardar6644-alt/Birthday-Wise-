@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Birthday Girl</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sis!</title>
+    <style>
+        :root {
+            --primary-pink: #ff85a2;
+            --dark-pink: #ff477e;
+            --bg-color: #fff0f3;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- Page 1: The Note --- */
+        #note-page {
+            max-width: 500px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 133, 162, 0.3);
+            z-index: 10;
+            transition: opacity 0.8s ease;
+        }
+
+        h1 { color: var(--dark-pink); font-size: 2.5rem; margin-bottom: 10px; }
+        p { color: #555; line-height: 1.6; font-size: 1.1rem; }
+        
+        .btn {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-pink);
+            transform: scale(1.05);
+        }
+
+        /* --- Page 2: The Welcome (Hidden by default) --- */
+        #welcome-page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1b 100%);
+            display: none; /* Hidden */
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            z-index: 20;
+        }
+
+        #welcome-text {
+            color: white;
+            font-size: 3.5rem;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            z-index: 30;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 21;
+        }
+
+        @keyframes glow {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="note-page">
+        <h1>Happy Birthday,Nisu Sis! 🎂🌸</h1>
+        <p>
+            Happiest Born day🎂.May your year be as 
+            bright and beautiful as your smile. 
+        </p>
+        <p>Thank you to being a part of Asmita's life🌻</p>
+        <button class="btn" onclick="showWelcome()">Thank You!</button>
+    </div>
+
+    <div id="welcome-page">
+        <h1 id="welcome-text">Mostly Welcome, Sister! ✨</h1>
+        <canvas id="starCanvas"></canvas>
+    </div>
+
+    <script>
+        function showWelcome() {
+            // Hide note, show stars
+            document.getElementById('note-page').style.display = 'none';
+            const welcome = document.getElementById('welcome-page');
+            welcome.style.display = 'flex';
+            
+            initStars();
+        }
+
+        // --- Star Snowing Animation ---
+        function initStars() {
+            const canvas = document.getElementById('starCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const stars = [];
+            const numStars = 150;
+
+            class Star {
+                constructor() {
+                    this.reset();
+                }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * -canvas.height; // Start above screen
+                    this.size = Math.random() * 3 + 1;
+                    this.speed = Math.random() * 2 + 1;
+                    this.opacity = Math.random();
+                }
+                update() {
+                    this.y += this.speed;
+                    if (this.y > canvas.height) {
+                        this.reset();
+                    }
+                }
+                draw() {
+                    ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(star => {
+                    star.update();
+                    star.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+    </script>
+</body>
+</html>
